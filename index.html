@@ -217,9 +217,38 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
+
+  /* Splash：進入程式前顯示，置中 logo ＋ designed by Law Sir */
+  .splash {
+    position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    padding: 24px;
+    background: linear-gradient(180deg, #123f8c 0%, #08275c 100%);
+    color: #fff;
+    transition: opacity .38s ease, visibility .38s ease;
+  }
+  .splash.is-hiding { opacity: 0; visibility: hidden; pointer-events: none; }
+  .splash-logo {
+    display: block; width: 108px; height: 108px; border-radius: 26px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .32);
+    animation: splash-in .5s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  .splash-credit {
+    margin: 0; font-size: .95rem; font-weight: 500; letter-spacing: .06em;
+    color: rgba(255, 255, 255, .88);
+    animation: splash-in .5s cubic-bezier(.2, .8, .2, 1) .15s both;
+  }
+  @keyframes splash-in {
+    from { opacity: 0; transform: translateY(8px) scale(.94); }
+    to { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
+<div id="splash" class="splash" aria-hidden="true">
+  <img class="splash-logo" src="icons/icon-192.png" alt="" width="108" height="108">
+  <p class="splash-credit">designed by Law Sir</p>
+</div>
 <main class="app">
   <header class="top">
     <img class="logo" src="icons/icon-192.png" alt="" width="42" height="42">
@@ -237,7 +266,7 @@
   <section class="card input-card">
     <label for="idInput">身份證號碼</label>
     <div class="field">
-      <input id="idInput" type="text" placeholder="A123456(3)" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" inputmode="text" autofocus aria-describedby="inputHint">
+      <input id="idInput" type="text" placeholder="A123456(3)" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" inputmode="text" aria-describedby="inputHint">
       <button id="clearBtn" type="button" class="clear" aria-label="清除輸入" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -632,6 +661,29 @@
     }
   }
 
+  /* ---------- Splash ---------- */
+  function setupSplash() {
+    var splash = document.getElementById('splash');
+    if (!splash) return;
+    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var showMs = reduced ? 600 : 1150;
+    var hideMs = reduced ? 0 : 420;
+    var done = false;
+    function dismiss() {
+      if (done) return;
+      done = true;
+      splash.classList.add('is-hiding');
+      setTimeout(function () {
+        if (splash.parentNode) splash.parentNode.removeChild(splash);
+      }, hideMs + 60);
+      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+        try { els.input.focus(); } catch (err) { /* ignore */ }
+      }
+    }
+    splash.addEventListener('click', dismiss);
+    setTimeout(dismiss, showMs);
+  }
+
   /* ---------- Service Worker：更新提示 ---------- */
   function setupServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
@@ -785,7 +837,8 @@
   window.__hkid = { normalizeInput: normalizeInput, computeCheck: computeCheck, parseId: parseId, analyze: analyze };
 
   render();
-  setupServiceWorker();
+  setupSplash();
+  if (location.protocol !== 'file:') setupServiceWorker();
 
   try {
     if (new URLSearchParams(window.location.search).has('selftest')) showSelfTest();
