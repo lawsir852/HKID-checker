@@ -71,6 +71,8 @@
     gap: 14px;
   }
   .top { display: flex; align-items: center; gap: 12px; padding: 4px 2px 0; }
+  .contact { margin: 0; font-size: .8rem; color: var(--muted); text-align: center; line-height: 1.55; }
+  .contact a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
   .logo { width: 42px; height: 42px; border-radius: 12px; display: block; }
   .top h1 { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: .01em; line-height: 1.2; }
   .tag { margin: 2px 0 0; font-size: .82rem; color: var(--muted); }
@@ -218,7 +220,7 @@
     * { transition: none !important; animation: none !important; }
   }
 
-  /* Splash：進入程式前顯示，置中 logo ＋ designed by Law Sir */
+  /* Splash：進入程式前顯示，置中 logo ＋ Developed by Law Sir */
   .splash {
     position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
@@ -247,9 +249,11 @@
 <body>
 <div id="splash" class="splash" aria-hidden="true">
   <img class="splash-logo" src="icons/icon-192.png" alt="" width="108" height="108">
-  <p class="splash-credit">designed by Law Sir</p>
+  <p class="splash-credit">Developed by Law Sir</p>
 </div>
 <main class="app">
+  <p class="contact">如有問題或意見，請與我聯絡 <a href="mailto:lawsir.hk@gmail.com">lawsir.hk@gmail.com</a></p>
+
   <header class="top">
     <img class="logo" src="icons/icon-192.png" alt="" width="42" height="42">
     <div>
@@ -666,7 +670,7 @@
     var splash = document.getElementById('splash');
     if (!splash) return;
     var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var showMs = reduced ? 600 : 1150;
+    var showMs = reduced ? 1500 : 3000;
     var hideMs = reduced ? 0 : 420;
     var done = false;
     function dismiss() {
