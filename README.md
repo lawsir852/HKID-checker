@@ -1,8 +1,8 @@
-# Checker
+# HKID-checker
 
 香港身份證號碼（HKID）格式及檢查碼核對工具。單頁 PWA，**全部計算喺用家部機完成**：零網絡請求、唔寫 localStorage、唔加統計、唔記錄輸入。
 
-版本：**v1.0.1**
+版本：**v1.0.2**
 
 > ⚠️ 只核對格式同檢查碼，**唔證明號碼真實存在**。亂編 11 個號碼大約有 1 個會過關；要核實身份，請用入境事務處／「智方便」／e-Cert 等官方途徑。
 
@@ -25,7 +25,7 @@
 ```
 index.html             介面＋算法＋自測（全部邏輯喺呢一個檔）
 standalone.html        單檔版本：圖示內嵌、冇 manifest／SW，適合直接傳去手機用 file:// 開
-manifest.webmanifest   PWA manifest（name / short_name：Checker）
+manifest.webmanifest   PWA manifest（name / short_name：HKID-checker）
 sw.js                  Service Worker（network-first HTML、cache-first 靜態、版本清理）
 icons/                 icon-192 / icon-512 / icon-maskable-512 / apple-touch-icon-180
 ```
@@ -66,17 +66,17 @@ python -m http.server 8080
 
 ## 部署上 GitHub Pages
 
-1. 喺 GitHub 開一個 public repo，名 `checker`。
+1. 喺 GitHub 開一個 public repo，名 `HKID-checker`。
 2. 把 `checker/` 入面全部檔案放喺 repo 根目錄（即 repo 根有 `index.html`、`manifest.webmanifest`、`sw.js`、`icons/`）。
 3. Settings → Pages → Source 揀 `Deploy from a branch`，Branch 揀 `main`、資料夾 `/ (root)`，Save。
-4. 等一兩分鐘，網址會係 `https://<你的用戶名>.github.io/checker/`（全部路徑都係相對路徑，之後搬去 Cloudflare Pages 或自訂網域都唔使改）。
+4. 等一兩分鐘，網址會係 `https://<你的用戶名>.github.io/HKID-checker/`（全部路徑都係相對路徑，之後搬去 Cloudflare Pages 或自訂網域都唔使改）。
 5. 手機開網址：
    - iPhone（Safari）：「分享」→「加到主畫面」
    - Android（Chrome）：會彈安裝提示，或菜單 →「安裝應用程式／加到主畫面」
 
 ## 更新版本
 
-改完 `index.html` 或任何靜態檔之後，把 `sw.js` 最上面嘅 `VERSION` 加一（例如 `'v1.0.1'` → `'v1.0.2'`，同 app 版本號一致）。已安裝嘅 PWA 下次開會偵測到新 Service Worker，畫面底部出現「有新版本 → 重新載入」，撳一下就會換新版；離線時照用舊 cache。
+改完 `index.html` 或任何靜態檔之後，把 `sw.js` 最上面嘅 `VERSION` 加一（例如 `'v1.0.2'` → `'v1.0.3'`，同 app 版本號一致）。已安裝嘅 PWA 下次開會偵測到新 Service Worker，畫面底部出現「有新版本 → 重新載入」，撳一下就會換新版；離線時照用舊 cache。
 
 ## 私隱
 

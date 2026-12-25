@@ -1,11 +1,11 @@
-/* Checker service worker
+/* HKID-checker service worker
  * - HTML：network-first（有網攞新版，離線用 cache）
  * - 其他靜態檔：cache-first
  * - 更新：新 SW 會等用家撳「重新載入」先 skipWaiting，然後頁面自動 reload
- * 每次改動頁面或靜態檔，記得把 VERSION 加一（版本號同 app 版本一致，例如 v1.0.1 → v1.0.2）。
+ * 每次改動頁面或靜態檔，記得把 VERSION 加一（版本號同 app 版本一致，例如 v1.0.2 → v1.0.3）。
  */
-const VERSION = 'v1.0.1';
-const CACHE = 'checker-' + VERSION;
+const VERSION = 'v1.0.2';
+const CACHE = 'hkid-checker-' + VERSION;
 
 const ASSETS = [
   './',
@@ -28,7 +28,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((key) => key.indexOf('checker-') === 0 && key !== CACHE)
+          .filter((key) => (key.indexOf('hkid-checker-') === 0 || key.indexOf('checker-') === 0) && key !== CACHE)
           .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
