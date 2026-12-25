@@ -1,8 +1,8 @@
-# checker
+# Checker
 
 香港身份證號碼（HKID）格式及檢查碼核對工具。單頁 PWA，**全部計算喺用家部機完成**：零網絡請求、唔寫 localStorage、唔加統計、唔記錄輸入。
 
-版本：**v0.1**
+版本：**v1.0.0**
 
 > ⚠️ 只核對格式同檢查碼，**唔證明號碼真實存在**。亂編 11 個號碼大約有 1 個會過關；要核實身份，請用入境事務處／「智方便」／e-Cert 等官方途徑。
 
@@ -25,7 +25,7 @@
 ```
 index.html             介面＋算法＋自測（全部邏輯喺呢一個檔）
 standalone.html        單檔版本：圖示內嵌、冇 manifest／SW，適合直接傳去手機用 file:// 開
-manifest.webmanifest   PWA manifest（name / short_name：checker）
+manifest.webmanifest   PWA manifest（name / short_name：Checker）
 sw.js                  Service Worker（network-first HTML、cache-first 靜態、版本清理）
 icons/                 icon-192 / icon-512 / icon-maskable-512 / apple-touch-icon-180
 ```
@@ -76,7 +76,7 @@ python -m http.server 8080
 
 ## 更新版本
 
-改完 `index.html` 或任何靜態檔之後，把 `sw.js` 最上面嘅 `VERSION` 加一（例如 `'v0.1'` → `'v0.2'`，同 app 版本號一致）。已安裝嘅 PWA 下次開會偵測到新 Service Worker，畫面底部出現「有新版本 → 重新載入」，撳一下就會換新版；離線時照用舊 cache。
+改完 `index.html` 或任何靜態檔之後，把 `sw.js` 最上面嘅 `VERSION` 加一（例如 `'v1.0.0'` → `'v1.0.1'`，同 app 版本號一致）。已安裝嘅 PWA 下次開會偵測到新 Service Worker，畫面底部出現「有新版本 → 重新載入」，撳一下就會換新版；離線時照用舊 cache。
 
 ## 私隱
 

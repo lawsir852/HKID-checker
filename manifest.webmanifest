@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "checker",
-  "short_name": "checker",
+  "name": "Checker",
+  "short_name": "Checker",
   "description": "香港身份證號碼格式及檢查碼核對工具。全部計算喺你部機完成，唔會上網、唔會儲存。",
   "lang": "zh-HK",
   "dir": "ltr",
