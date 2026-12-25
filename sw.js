@@ -2,9 +2,9 @@
  * - HTML：network-first（有網攞新版，離線用 cache）
  * - 其他靜態檔：cache-first
  * - 更新：新 SW 會等用家撳「重新載入」先 skipWaiting，然後頁面自動 reload
- * 每次改動頁面或靜態檔，記得把 VERSION 加一。
+ * 每次改動頁面或靜態檔，記得把 VERSION 加一（版本號同 app 版本一致，例如 v0.1 → v0.2）。
  */
-const VERSION = 'v1';
+const VERSION = 'v0.1';
 const CACHE = 'checker-' + VERSION;
 
 const ASSETS = [
