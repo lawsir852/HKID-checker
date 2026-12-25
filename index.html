@@ -77,14 +77,7 @@
   .top h1 { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: .01em; line-height: 1.2; }
   .tag { margin: 2px 0 0; font-size: .82rem; color: var(--muted); }
 
-  .notice {
-    display: flex; gap: 8px; align-items: flex-start; margin: 0;
-    padding: 10px 12px; border-radius: 12px;
-    background: var(--card); border: 1px solid var(--border);
-    font-size: .82rem; color: var(--muted); line-height: 1.5;
-  }
-  .notice svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--warn-ink); }
-  .notice strong { color: var(--text); font-weight: 600; }
+  .notice { display: none; }
 
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); }
   .input-card { padding: 14px 14px 12px; }
@@ -187,7 +180,11 @@
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .calc-note { margin: 10px 0 0; font-size: .78rem; color: var(--muted); line-height: 1.6; }
 
-  .foot p { margin: 0; font-size: .76rem; color: var(--muted); text-align: center; line-height: 1.6; }
+  .foot { display: flex; flex-direction: column; gap: 10px; padding: 2px 4px 0; }
+  .foot p { margin: 0; font-size: .78rem; color: var(--muted); text-align: center; line-height: 1.6; }
+  .foot-notice { display: flex; justify-content: center; align-items: flex-start; gap: 6px; }
+  .foot-notice svg { flex: none; width: 15px; height: 15px; margin-top: 2px; color: var(--warn-ink); }
+  .foot-notice strong { color: var(--text); font-weight: 600; }
 
   .update-bar {
     position: fixed; left: 50%; transform: translateX(-50%);
@@ -252,20 +249,13 @@
   <p class="splash-credit">Developed by Law Sir</p>
 </div>
 <main class="app">
-  <p class="contact">如有任何問題或查詢，請與本人聯絡 <a href="mailto:lawsir.hk@gmail.com">lawsir.hk@gmail.com</a></p>
-
   <header class="top">
     <img class="logo" src="icons/icon-192.png" alt="" width="42" height="42">
     <div>
       <h1>Checker</h1>
-      <p class="tag">香港身份證號碼核對器 v1.0.0</p>
+      <p class="tag">香港身份證號碼核對器 v1.0.1</p>
     </div>
   </header>
-
-  <p class="notice" role="note">
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.2 16H2.8z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.8" r="1.1" fill="currentColor" stroke="none"/></svg>
-    <span>只核對格式同檢查碼，<strong>唔證明號碼真實存在</strong>。</span>
-  </p>
 
   <section class="card input-card">
     <label for="idInput">身份證號碼</label>
@@ -287,6 +277,11 @@
 
   <footer class="foot">
     <p>所有計算喺你部機完成：唔會上網、唔會儲存、唔會記錄。</p>
+    <p class="foot-notice" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.2 16H2.8z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <span>只核對格式同檢查碼，<strong>唔證明號碼真實存在</strong>。</span>
+    </p>
+    <p class="contact">如有任何問題或查詢，請與本人聯絡 <a href="mailto:lawsir.hk@gmail.com">lawsir.hk@gmail.com</a></p>
   </footer>
 </main>
 
