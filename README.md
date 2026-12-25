@@ -9,7 +9,7 @@
 ## 功能
 
 - 啟動 Splash：置中 logo ＋「Developed by Law Sir」，3 秒後淡出（撳一下可略過；`prefers-reduced-motion` 會跳過動畫、停留 1.5 秒）
-- 主頁第一行顯示聯絡資料：如有問題或意見，請與我聯絡 `lawsir.hk@gmail.com`（`mailto:` 連結）
+- 主頁第一行顯示聯絡資料：請與本人聯絡 `lawsir.hk@gmail.com`（`mailto:` 連結）
 - 即時核對，唔使撳掣；手機優先、單手可用、跟系統深淺色、`aria-live` 讀屏播報
 - **括號可選**：`A123456(3)`、`A1234563`、`A123456` 三種寫法都收
   - 有檢查碼 → 驗格式＋驗檢查碼
